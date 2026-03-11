@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animated Gradient Border - Breathing Rotation</title>
+  <style>
+    @property --angle {
+      syntax: "<angle>";
+      initial-value: 0deg;
+      inherits: false;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f5f5f5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      min-height: 100vh;
+      gap: 40px;
+    }
+
+    h1 {
+      font-size: 20px;
+      color: #333;
+      font-weight: 600;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: #888;
+      margin-top: -28px;
+    }
+
+    /* =============================================
+       Card container
+       ============================================= */
+    .card {
+      position: relative;
+      width: 369px;
+      border-radius: 8px;
+      padding: 1.5px;
+      background: conic-gradient(
+        from var(--angle),
+        #ff6b35 0%,
+        #f7931e 15%,
+        #e8435a 30%,
+        #9b59b6 45%,
+        #4a6cf7 60%,
+        #3498db 75%,
+        #f7931e 90%,
+        #ff6b35 100%
+      );
+      /*
+        Breathing keyframes:
+        0%   → 0deg    (rest)
+        10%  → 0deg    (pause / hold breath)
+        50%  → 270deg  (quick burst — inhale)
+        75%  → 350deg  (decelerate — exhale)
+        85%  → 360deg  (almost stopped)
+        100% → 360deg  (pause again, seamless loop)
+      */
+      animation: rotate-breathing 4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    @keyframes rotate-breathing {
+      0%   { --angle: 0deg; }
+      10%  { --angle: 0deg; }
+      50%  { --angle: 270deg; }
+      75%  { --angle: 350deg; }
+      85%  { --angle: 360deg; }
+      100% { --angle: 360deg; }
+    }
+
+    .card-inner {
+      position: relative;
+      z-index: 1;
+      background: #fff;
+      border-radius: 7px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Skeleton lines */
+    .skeleton-line {
+      height: 12px;
+      background: #e8e8e8;
+      border-radius: 4px;
+    }
+
+    .skeleton-line:nth-child(1) { width: 95%; }
+    .skeleton-line:nth-child(2) { width: 100%; }
+    .skeleton-line:nth-child(3) { width: 90%; }
+    .skeleton-line:nth-child(4) { width: 60%; }
+
+    @keyframes shimmer {
+      0%   { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* Generating status */
+    .generating {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-top: 4px;
+      border-top: 1px solid #eee;
+      margin-top: 4px;
+    }
+
+    .generating-icon {
+      width: 20px;
+      height: 20px;
+    }
+
+    .generating-text {
+      font-size: 14px;
+      color: #4a6cf7;
+      font-weight: 500;
+    }
+
+    .spec {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 20px 24px;
+      max-width: 520px;
+      font-size: 13px;
+      color: #444;
+      line-height: 1.6;
+    }
+    .spec strong { font-size: 14px; color: #333; }
+    .spec ul { margin: 8px 0 0 16px; }
+    .spec ul ul { margin: 4px 0 0 16px; }
+    .spec code { background: #f0f0f0; padding: 1px 5px; border-radius: 3px; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <h1>Rotating Gradient Border — Breathing Easing</h1>
+  <p class="subtitle">4s cycle · conic-gradient rotation · breathing easing (ease-hold-burst-decel-hold)</p>
+  <div class="spec">
+    <strong>Animation Spec</strong>
+    <ul>
+      <li><b>Type:</b> Conic-gradient border, 1.5px, rotating via <code>@property --angle</code></li>
+      <li><b>Duration:</b> 4s per cycle, infinite loop</li>
+      <li><b>Easing:</b> <code>cubic-bezier(0.4, 0, 0.2, 1)</code> (Material ease-out)</li>
+      <li><b>Keyframes (breathing pattern):</b>
+        <ul>
+          <li>0–10%: Hold at 0° (pause)</li>
+          <li>10–50%: Accelerate to 270° (fast burst)</li>
+          <li>50–75%: Decelerate to 350° (slow down)</li>
+          <li>75–85%: Ease into 360° (nearly stopped)</li>
+          <li>85–100%: Hold at 360° (rest pause, seamless loop)</li>
+        </ul>
+      </li>
+      <li><b>Gradient stops:</b> #ff6b35 → #f7931e → #e8435a → #9b59b6 → #4a6cf7 → #3498db → #f7931e → #ff6b35</li>
+      <li><b>Border radius:</b> 8px outer, 7px inner</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-inner">
+      <div class="skeleton-line"></div>
+      <div class="skeleton-line"></div>
+      <div class="skeleton-line"></div>
+      <div class="skeleton-line"></div>
+      <div class="generating">
+        <span class="generating-text">Generating...</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
